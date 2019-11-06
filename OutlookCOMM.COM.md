@@ -1,8 +1,3 @@
-<table>
-<tbody>
-</tbody>
-</table>
-
 ### OutlookCOMM.COM.MailUtilities.Constructor(System.String,System.String,System.String,System.String,System.String,System.String)
 
 Constructor which initializes a MailUtilities object with passed information. <a href="#mailutilitiesbase(string, string, string, string, string, string, string)">MailUtilitiesBase(string, string, string, string, string, string, string)</a>
