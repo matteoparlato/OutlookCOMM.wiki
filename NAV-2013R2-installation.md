@@ -113,7 +113,7 @@ ActionList=ACTIONS
 
 ## Test and setup OutlookCOMM in NAV
 
-To enable the alternative e-mail sending method you need to enable the "Use alternative E-Mail sending" flags:
+To enable the alternative e-mail sending method you need to enable the "Use alternative E-Mail sending" flag:
 
 <p align="center">
   <img src="https://github.com/matteoparlato/OutlookCOMM/blob/master/Assets/UserSetupCard2013R2.png"/>
