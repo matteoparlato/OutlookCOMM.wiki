@@ -53,61 +53,19 @@ Table 91 - User Setup
                                                 Description=OutlookCOMM, if enabled use Outlook E-Mail account as sender address otherwise use the value in the E-Mail field }
 ```
 
-Page 18006682 - User Setup Card
+Page 119 - User Setup
 ```perl
-ActionList=ACTIONS
-{
-  { 1101318004;  ;ActionContainer;
-                  ActionContainerType=ActionItems }
-  { 1101318006;1 ;Action    ;
-                  Name=Test Alternative Sending Method;
-                  CaptionML=[ENU=Test alternative E-Mail sending method;
-                              ITA=Esegui test invio E-Mail alternativo];
-                  Promoted=Yes;
-                  Enabled="Use alternative E-Mail sending";
-                  PromotedIsBig=Yes;
-                  Image=MailSetup;
-                  PromotedCategory=Process;
-                  PromotedOnly=Yes;
-                  OnAction=VAR
-                              OCOMM@1101318000 : DotNet "'OutlookCOMM.NET, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.OutlookCOMM.NET.MailUtilities" RUNONCLIENT;
-                              OCOMMErrorText@1101318001 : TextConst 'ENU=An error occurred while using OutlookCOMM component;ITA=Si Š verificato un errore nell''uso del componente OutlookCOMM';
-                          BEGIN
-                              IF NOT "Use Outlook Account sender" THEN
-                                TESTFIELD("E-Mail");
-                              
-                              OCOMM := OCOMM.MailUtilities("E-Mail", 'to@example.com', 'cc@example.com', 'bcc@example.com', 'Subject', 'Body');
-                              OCOMM.UseOutlookAccount := "Use Outlook Account sender";
-                              OCOMM.AddAttachment('C:\fin.flf', 'Secret.bck');
-                              IF NOT OCOMM.SaveEML THEN
-                                MESSAGE(OCOMMErrorText);
-                          END;
-                          }
-}
-.
-.
-.
-{ 1101318002;1;Group  ;
-            CaptionML=[ENU=OutlookCOMM;
-                        ITA=OutlookCOMM];
-            GroupType=Group }
-
-{ 1101318003;2;Field  ;
-            ToolTipML=[ENU=Enable this feature only if the traditional E-Mail sending through the direct call to the Outlook component does not work properly.;
-                        ITA=Abilita questa funzione solo se l'invio E-Mail tradizionale tramite la chiamata diretta al componente di Outlook non funziona correttamente.];
+{ 1101318002;2;Field  ;
             SourceExpr="Use alternative E-Mail sending" }
 
-{ 1101318005;2;Field  ;
-            ToolTipML=[ENU=If enabled use Outlook email account as sender address otherwise use the value defined in the E-Mail field.;
-                        ITA=Se abilitato, utilizza l'account e-mail di Outlook come indirizzo mittente, altrimenti utilizza il valore definito nel campo E-mail.];
-            SourceExpr="Use Outlook Account sender";
-            Enabled="Use alternative E-Mail sending" }
+{ 1101318003;2;Field  ;
+            SourceExpr="Use Outlook Account sender" }
 ```
 
 
 ## Test and setup OutlookCOMM in NAV
 
-To enable the alternative e-mail sending method you need to enable the "Use alternative E-Mail sending" flags:
+To enable the alternative e-mail sending method you need to enable the "Use alternative E-Mail sending" flag:
 
 <p align="center">
   <img src="https://github.com/matteoparlato/OutlookCOMM/blob/master/Assets/UserSetupCard2013R2.png"/>
