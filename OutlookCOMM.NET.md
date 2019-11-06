@@ -1,8 +1,3 @@
-<table>
-<tbody>
-</tbody>
-</table>
-
 ### OutlookCOMM.Core.Helpers.SplitAddressesByDelimiter(addresses, delimiter)
 
 Method which separates a string containing multiple addresses using the given delimiter.
