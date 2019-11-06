@@ -1,3 +1,5 @@
+Here are described the changes you need to make in order to integrate OutlookCOMM in NAV.
+
 ## Preparing the environment
 
   1. Copy the OutlookCOMM.NET.dll into the Add-in folder placed inside NAV service folder.
