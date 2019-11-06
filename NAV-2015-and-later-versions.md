@@ -1,4 +1,4 @@
-Here are described the changes you need to make in order to integrate OutlookCOMM in NAV.
+Here are described the changes you need to make in order to integrate OutlookCOMM in NAV 2015 and later versions.
 
 ## Preparing the environment
 
