@@ -20,7 +20,7 @@ BEGIN
   // Start OutlookCOMM/mpar
   // ORG: EXIT(CreateAndSendMessage(ToAddresses,CcAddresses,BccAddresses,Subject,Body,AttachFilename,ShowNewMailDialogOnSend,FALSE));
   IF UserSetup.GET(USERID) AND UserSetup."Use alternative E-Mail sending" AND ShowNewMailDialogOnSend THEN BEGIN
-    OCOMM := OCOMM.MailUtilities(UserSetup."E-Mail", ToAddresses, CcAddresses, BccAddresses, Subject, Body);
+    OCOMM := OCOMM.MailUtilities(UserSetup."E-Mail", ToAddresses, CcAddresses, '', Subject, Body);
     OCOMM.UseOutlookAccount := UserSetup."Use Outlook Account sender";
     OCOMM.AddAttachment(AttachFilename, '');
     EXIT(OCOMM.SaveEML);
