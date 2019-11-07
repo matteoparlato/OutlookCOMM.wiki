@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://github.com/matteoparlato/OutlookCOMM/blob/working/Assets/COMDGML.png"/>
+</p>
+
 ### OutlookCOMM.COM.MailUtilities.Constructor(System.String,System.String,System.String,System.String,System.String,System.String)
 
 Constructor which initializes a MailUtilities object with passed information. <a href="#mailutilitiesbase(string, string, string, string, string, string, string)">MailUtilitiesBase(string, string, string, string, string, string, string)</a>
