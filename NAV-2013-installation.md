@@ -101,7 +101,7 @@ ActionList=ACTIONS
 To enable the alternative e-mail sending method you need to enable the "Use alternative E-Mail sending" flag:
 
 <p align="center">
-  <img src="https://github.com/matteoparlato/OutlookCOMM/blob/master/Assets/UserSetupCard2013.png"/>
+  <img src="https://github.com/matteoparlato/OutlookCOMM/blob/working/Assets/UserSetupCard2013.png"/>
 </p>
 
 If you want to use the e-mail defined in the "User setup" instead of the one configured in Outlook you need to fill the field "E-Mail" with a valid e-mail address.
