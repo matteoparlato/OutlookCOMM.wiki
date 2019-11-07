@@ -55,11 +55,44 @@ Table 91 - User Setup
 
 Page 119 - User Setup
 ```perl
+ActionList=ACTIONS
+{
+  { 1101318005;  ;ActionContainer;
+                  ActionContainerType=ActionItems }
+  { 1101318004;1 ;Action    ;
+                  Name=Test Alternative Sending Method;
+                  CaptionML=[ENU=Test alternative E-Mail sending method;
+                              ITA=Esegui test invio E-Mail alternativo];
+                  Promoted=Yes;
+                  PromotedIsBig=Yes;
+                  Image=MailSetup;
+                  PromotedCategory=Process;
+                  OnAction=VAR
+                              OCOMM@1101318000 : DotNet "'OutlookCOMM.NET, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.OutlookCOMM.NET.MailUtilities" RUNONCLIENT;
+                              OCOMMErrorText@1101318001 : TextConst 'ENU=An error occurred while using OutlookCOMM component;ITA=Si Š verificato un errore nell''uso del componente OutlookCOMM';
+                            BEGIN
+                              IF NOT Rec."Use Outlook Account sender" THEN
+                                TESTFIELD(Rec."E-Mail");
+
+                              OCOMM := OCOMM.MailUtilities(Rec."E-Mail", 'to@example.com', 'cc@example.com', 'bcc@example.com', 'Subject', 'Body');
+                              OCOMM.UseOutlookAccount := Rec."Use Outlook Account sender";
+                              OCOMM.AddAttachment('C:\fin.flf', 'Secret.bck');
+                              IF NOT OCOMM.SaveEML THEN
+                                MESSAGE(OCOMMErrorText);
+                            END;
+                            }
+}
+.
+.
+.
 { 1101318002;2;Field  ;
             SourceExpr="Use alternative E-Mail sending" }
 
 { 1101318003;2;Field  ;
             SourceExpr="Use Outlook Account sender" }
+.
+.
+.
 ```
 
 
@@ -73,6 +106,6 @@ To enable the alternative e-mail sending method you need to enable the "Use alte
 
 If you want to use the e-mail defined in the "User setup" instead of the one configured in Outlook you need to fill the field "E-Mail" with a valid e-mail address.
 
-When enabled, you can test the alternative e-mail sending method just by pressing the "Test alternative E-Mail sending method" button in the "HOME" panel of the ribbon.
+When enabled, you can test the alternative e-mail sending method just by pressing the "Test alternative E-Mail sending method" button in the "Actions" panel of the ribbon.
 
 Any exception fired by OutlookCOMM will be registed inside Windows "Applications" event log so take a look at Windows Event Viewer logs when debugging in NAV.
