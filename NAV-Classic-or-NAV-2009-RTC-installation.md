@@ -112,5 +112,3 @@ To enable the alternative e-mail sending method you need to enable the "Use alte
 If you want to use the e-mail defined in the "User setup" instead of the one configured in Outlook you need to fill the field "E-Mail" with a valid e-mail address.
 
 When enabled, you can test the alternative e-mail sending method just by pressing the "Test alternative E-Mail sending method" button in the "Process" group of the ribbon.
-
-Any exception fired by OutlookCOMM will be registed inside Windows "Applications" event log so take a look at Windows Event Viewer logs when debugging in NAV.
