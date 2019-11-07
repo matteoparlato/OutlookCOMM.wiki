@@ -15,7 +15,7 @@ Codeunit 397 - Mail
 PROCEDURE NewMessage@2(ToAddresses@1001 : Text;CcAddresses@1002 : Text;Subject@1003 : Text;Body@1004 : Text;AttachFilename@1005 : Text;ShowNewMailDialogOnSend@1006 : Boolean) : Boolean;
 VAR
   UserSetup@1101318000 : Record 91;
-  OCOMM@1101318001 : DotNet "'OutlookCOMM.NET, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.OutlookCOMM.NET.MailUtilities";
+  OCOMM@1101318001 : DotNet "'OutlookCOMM.NET, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.OutlookCOMM.NET.MailUtilities" RUNONCLIENT;
 BEGIN
   // Start OutlookCOMM/mpar
   IF UserSetup.GET(USERID) AND UserSetup."Use alternative E-Mail sending" AND ShowNewMailDialogOnSend THEN BEGIN
