@@ -7,7 +7,7 @@ If you're configuring NAV Classic then:
 
 If you're configuring NAV RTC then:
   1. Copy the OutlookCOMM.COM.dll into the Add-in folder placed inside both NAV service and RTC installation folders (the dll should be copied in every installed RTC).
-  2.Restart NAV service(s).
+  2. Restart NAV service(s).
 
 ## Applying changes to NAV objects
 
