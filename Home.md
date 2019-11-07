@@ -11,7 +11,7 @@ OutlookCOMM is a component which can be used in Microsoft Dynamics NAV as a work
 * [NAV Classic or NAV 2009 RTC installation](https://github.com/matteoparlato/OutlookCOMM/wiki/NAV-Classic-or-NAV-2009-RTC-installation)
 * [NAV 2013 installation](https://github.com/matteoparlato/OutlookCOMM/wiki/NAV-2013-installation)
 * [NAV 2013R2 installation](https://github.com/matteoparlato/OutlookCOMM/wiki/NAV-2013R2-installation)
-* [NAV 2015 and later versions](https://github.com/matteoparlato/OutlookCOMM/wiki/NAV-2015-and-later-versions)
+* [NAV 2015 and later versions](https://github.com/matteoparlato/OutlookCOMM/wiki/NAV-2015-and-later-versions-installation)
 
 ## Developing, testing and deploying OutlookCOMM
 
