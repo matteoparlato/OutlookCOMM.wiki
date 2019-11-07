@@ -1,4 +1,4 @@
-Here are described the changes you need to make in order to integrate OutlookCOMM in NAV 2009 RTC.
+Here are described the changes you need to make in order to integrate OutlookCOMM in NAV Classic / NAV 2009 RTC.
 
 ## Preparing the environment
 
@@ -19,6 +19,7 @@ PROCEDURE NewMessage@2(ToName@1001 : Text[80];CCName@1002 : Text[80];Subject@100
 VAR
     UserSetup@1101318000 : Record 91;
     OCOMM@1101318001 : DotNet "'OutlookCOMM.COM, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.OutlookCOMM.COM.MailUtilities" RUNONCLIENT;
+    IOCOMM@1101318002 : Automation "{9E148013-D6D2-4290-B0CE-AB7D0940E26C} 1.0:{C79C6ABA-10F6-4DEA-B9AE-69DDB62C5881}:'OutlookCOMM_COM'.MailUtilities";
 BEGIN
     // Start OutlookCOMM/mpar
     IF UserSetup.GET(USERID) AND UserSetup."Use alternative E-Mail sending" AND OpenDialog THEN BEGIN
