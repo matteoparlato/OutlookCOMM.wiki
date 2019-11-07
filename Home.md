@@ -33,7 +33,7 @@ It's possible to test OutlookCOMM without NAV using the OutlookCOMM.Test project
 * [OutlookCOMM.COM documentation](https://github.com/matteoparlato/OutlookCOMM/wiki/OutlookCOMM.COM)
 * [OutlookCOMM.NET documentation](https://github.com/matteoparlato/OutlookCOMM/wiki/OutlookCOMM.NET)
 
-When editing OutlookCOMM keep in mind that [Generics classes and methods](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/) can't be exposed to COM (TlbExp warning TX8013117D) so it's necessary to add the attribute to everything using Generics:
+When editing OutlookCOMM keep in mind that [Generics classes and methods](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/) can't be exposed to COM (TlbExp warning TX8013117D) so it's necessary to add the COMVisible attribute to everything using Generics:
 ```c#
 namespace OutlookCOMM.Core
 {
