@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://github.com/matteoparlato/OutlookCOMM/blob/working/Assets/NETDGML.png"/>
+</p>
+
 ### OutlookCOMM.Core.Helpers.SplitAddressesByDelimiter(addresses, delimiter)
 
 Method which separates a string containing multiple addresses using the given delimiter.
