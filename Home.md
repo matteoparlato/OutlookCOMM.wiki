@@ -42,7 +42,7 @@ namespace OutlookCOMM.Core
         // Properties
 
         // List<T> and KeyValuePair<TKey,TValue> both belongs to System.Collections.Generic namespace so it's
-        // necessary to hide the COM visibility of the Attachment class property.
+        // necessary to hide the COM visibility of the Attachment class property
         [ComVisible(false)]
         public List<KeyValuePair<string, string>> Attachments { get; } = new List<KeyValuePair<string, string>>();
 
@@ -56,14 +56,14 @@ Also remember to use [using](https://docs.microsoft.com/en-us/dotnet/csharp/lang
 ```c#
 MailMessage message = new MailMessage();
 PrepareMessage(ref message);
-PrepareAttachments(ref message); // Attachment files locked by OutlookCOMM/finsql process.
+PrepareAttachments(ref message); // Attachment files locked by OutlookCOMM/finsql process
 
 using (SmtpClient smtpClient = new SmtpClient { DeliveryMethod = SmtpDeliveryMethod.SpecifiedPickupDirectory, PickupDirectoryLocation = TempPath })
 {
     // Save the created message to the disk instead of calling the default mail client
-    smtpClient.Send(message); // *.eml file locked by OutlookCOMM/finsql process.
-} // *.eml file released.
-message.Dispose(); // Attachment files released.
+    smtpClient.Send(message); // *.eml file locked by OutlookCOMM/finsql process
+} // *.eml file released
+message.Dispose(); // Attachment files released
 ```
 
 Any exception fired by OutlookCOMM will be registed inside Windows "Applications" event log so take a look at Windows Event Viewer logs when testing and debugging in NAV.
