@@ -2,7 +2,25 @@
   <img src="https://github.com/matteoparlato/OutlookCOMM/blob/working/Assets/NETDGML.png"/>
 </p>
 
-### OutlookCOMM.Core.Helpers.SplitAddressesByDelimiter(addresses, delimiter)
+<table>
+<tbody>
+<tr>
+<td><a href="#helpers">Helpers</a></td>
+<td><a href="#imailutilities">IMailUtilities</a></td>
+</tr>
+<tr>
+<td><a href="#mailutilitiesbase">MailUtilitiesBase</a></td>
+<td><a href="#mailutilities">MailUtilities</a></td>
+</tr>
+</tbody>
+</table>
+
+
+## Helpers
+
+Helpers class
+
+### SplitAddressesByDelimiter(addresses, delimiter)
 
 Method which separates a string containing multiple addresses using the given delimiter.
 
@@ -15,7 +33,21 @@ Method which separates a string containing multiple addresses using the given de
 
 A collection of addresses
 
-### OutlookCOMM.Core.MailUtilitiesBase.Constructor(from, to, cc, bcc, subject, body)
+
+## IMailUtilities
+
+IMailUtilities interface
+
+
+## MailUtilitiesBase
+
+MailUtilitiesBase abstract class
+
+### Constructor
+
+Constructor with no parameters required for COM initialization.
+
+### Constructor(from, to, cc, bcc, subject, body)
 
 Constructor which initializes a MailUtilitiesBase object with passed information.
 
@@ -28,7 +60,7 @@ Constructor which initializes a MailUtilitiesBase object with passed information
 | subject | *System.String*<br>The subject of the mail to send |
 | body | *System.String*<br>The body of the mail to send |
 
-### OutlookCOMM.Core.MailUtilitiesBase.AddAttachment(filePath, fileName)
+### AddAttachment(filePath, fileName)
 
 Method which allows to add a file to the Attachments collection.
 
@@ -37,11 +69,11 @@ Method which allows to add a file to the Attachments collection.
 | filePath | *System.String*<br>The path of the file to add |
 | fileName | *System.String*<br>The name of the attachment to use instead of the name of the file |
 
-### OutlookCOMM.Core.MailUtilitiesBase.FinalizeEML
+### FinalizeEML
 
 Method which finalizes the created EML file.
 
-### OutlookCOMM.Core.MailUtilitiesBase.PrepareAttachments(message)
+### PrepareAttachments(message)
 
 Method which adds an attachment to passed MailMessage.
 
@@ -49,7 +81,7 @@ Method which adds an attachment to passed MailMessage.
 | ---- | ----------- |
 | message | *System.Net.Mail.MailMessage@*<br>The MailMessage where to add the attachment |
 
-### OutlookCOMM.Core.MailUtilitiesBase.PrepareMessage(message)
+### PrepareMessage(message)
 
 Method which initializes passed MailMessage object.
 
@@ -57,11 +89,11 @@ Method which initializes passed MailMessage object.
 | ---- | ----------- |
 | message | *System.Net.Mail.MailMessage@*<br>The MailMessage to initialize |
 
-### OutlookCOMM.Core.MailUtilitiesBase.PrepareTempFolder
+### PrepareTempFolder
 
 Method which prepares the temp folder where the EML file will be stored.
 
-### OutlookCOMM.Core.MailUtilitiesBase.SaveEML
+### SaveEML
 
 Method which creates an EML file.
 
@@ -69,10 +101,15 @@ Method which creates an EML file.
 
 The result of the operation
 
-### OutlookCOMM.NET.MailUtilities.Constructor(System.String,System.String,System.String,System.String,System.String,System.String)
 
-Constructor which initializes a MailUtilities object with passed information. <a href="#mailutilitiesbase(string, string, string, string, string, string, string)">MailUtilitiesBase(string, string, string, string, string, string, string)</a>
+## MailUtilities
 
-### OutlookCOMM.NET.MailUtilities.SaveEML
+MailUtilities class
+
+### Constructor(System.String,System.String,System.String,System.String,System.String,System.String)
+
+Constructor which initializes a MailUtilities object with passed information. <a href="#outlookcomm.core.mailutilitiesbase.#ctor(system.string,system.string,system.string,system.string,system.string,system.string)">OutlookCOMM.Core.MailUtilitiesBase.#ctor(System.String,System.String,System.String,System.String,System.String,System.String)</a>
+
+### SaveEML
 
 Method which creates an EML file. <a href="#outlookcomm.core.mailutilitiesbase.saveeml">OutlookCOMM.Core.MailUtilitiesBase.SaveEML</a>
