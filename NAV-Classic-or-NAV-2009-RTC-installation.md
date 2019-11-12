@@ -30,10 +30,10 @@ BEGIN
             EXIT(OCOMM.SaveEML);
         END ELSE BEGIN
             CREATE(IOCOMM, FALSE, TRUE);
-            OCOMM := OCOMM.MailUtilities(UserSetup."E-Mail", ToName, CCName, '', Subject, Body);
-            OCOMM.UseOutlookAccount := UserSetup."Use Outlook Account sender";
-            OCOMM.AddAttachment(AttachFileName, '');
-            EXIT(OCOMM.SaveEML);
+            IOCOMM := IOCOMM.CreateInstance(UserSetup."E-Mail", ToName, CCName, '', Subject, Body);
+            IOCOMM.UseOutlookAccount := UserSetup."Use Outlook Account sender";
+            IOCOMM.AddAttachment(AttachFileName, '');
+            EXIT(IOCOMM.SaveEML);
         END;
     END;
     // Stop OutlookCOMM/mpar
