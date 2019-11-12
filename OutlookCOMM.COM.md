@@ -63,6 +63,54 @@ A collection of addresses
 
 IMailUtilities interface
 
+### Attachments
+
+The attachment collection used to store data attached to the mail.
+
+### BCC
+
+The string which contains the blind carbon copy (BCC) recipients of the mail.
+
+### Body
+
+The string which contains the body text of the mail.
+
+### CC
+
+The string which contains the carbon copy (CC) recipients of the mail.
+
+### Delimiter
+
+The string which contains the delimiter to use when splitting the addresses.
+
+### From
+
+The string which contains the from address of the mail.
+
+### SaveEML
+
+Method which creates and opens an EML file.
+
+#### Returns
+
+The result of the operation
+
+### Subject
+
+The string which contains the subject line of the mail.
+
+### To
+
+The string which contains the recipients of the mail.
+
+### Unsent
+
+The boolean which determine whether is necessary to add the X-Unsent header to the mail.
+
+### UseOutlookAccount
+
+The boolean which determine whether is necessary to use the From address configured in Outlook.
+
 
 ## MailUtilitiesBase
 
@@ -78,12 +126,12 @@ Constructor which initializes a MailUtilitiesBase object with passed information
 
 | Name | Description |
 | ---- | ----------- |
-| from | *System.String*<br>The sender address of the mail |
-| to | *System.String*<br>The receiver address (or addresses) of the mail |
-| cc | *System.String*<br>The CC address (or addresses) of the mail |
-| bcc | *System.String*<br>The BCC address (or addresses) of the mail |
-| subject | *System.String*<br>The subject of the mail to send |
-| body | *System.String*<br>The body of the mail to send |
+| from | *System.String*<br>The from address of the mail |
+| to | *System.String*<br>The recipients address (or addresses) of the mail |
+| cc | *System.String*<br>The CC recipients of the mail |
+| bcc | *System.String*<br>The BCC recipients of the mail |
+| subject | *System.String*<br>The subject line of the mail |
+| body | *System.String*<br>The body text of the mail |
 
 ### AddAttachment(filePath, fileName)
 
@@ -92,23 +140,63 @@ Method which allows to add a file to the Attachments collection.
 | Name | Description |
 | ---- | ----------- |
 | filePath | *System.String*<br>The path of the file to add |
-| fileName | *System.String*<br>The name of the attachment to use instead of the name of the file |
+| fileName | *System.String*<br>The text to use as file name |
+
+### Attachments
+
+The attachment collection used to store data attached to the mail.
+
+#### Value
+
+The key contains the path of the file added as an attachment while the value contains the text to use as file name for the attachment (can be empty).
+
+### BCC
+
+The string which contains the blind carbon copy (BCC) recipients of the mail.
+
+### Body
+
+The string which contains the body text of the mail.
+
+### CC
+
+The string which contains the carbon copy (CC) recipients of the mail.
+
+### Delimiter
+
+The string which contains the delimiter to use when splitting the addresses.
+
+#### Value
+
+The default value is ';'.
 
 ### FinalizeEML
 
 Method which finalizes the created EML file.
 
+#### Remarks
+
+Creates a copy of the created EML file with a known file name (SMTPClient.Send uses random GUIDs as file names when saving the EML to the disk). If UseOutlookAccount is true then X-Sender and From headers will be removed so that the mail account defined in Outlook is used as From address.
+
+#### Returns
+
+The path of finalized EML file
+
+### From
+
+The string which contains the from address of the mail.
+
 ### PrepareAttachments(message)
 
-Method which adds an attachment to passed MailMessage.
+Method which initializes passed MailMessage Attachments property with the attachments added to the Attachments collection.
 
 | Name | Description |
 | ---- | ----------- |
-| message | *System.Net.Mail.MailMessage@*<br>The MailMessage where to add the attachment |
+| message | *System.Net.Mail.MailMessage@*<br>The MailMessage to initialize |
 
 ### PrepareMessage(message)
 
-Method which initializes passed MailMessage object.
+Method which initializes passed MailMessage object with the information specified in MailUtilitiesBase properties.
 
 | Name | Description |
 | ---- | ----------- |
@@ -118,10 +206,38 @@ Method which initializes passed MailMessage object.
 
 Method which prepares the temp folder where the EML file will be stored.
 
+#### Remarks
+
+Recursively deletes previously created temporary files and folders to avoid possible conflicts when creating the new EML file.
+
 ### SaveEML
 
-Method which creates an EML file.
+Method which creates and opens an EML file.
 
 #### Returns
 
 The result of the operation
+
+### Subject
+
+The string which contains the subject line of the mail.
+
+### To
+
+The string which contains the recipients of the mail.
+
+### Unsent
+
+The boolean which determine whether is necessary to add the X-Unsent header to the mail.
+
+#### Value
+
+The default value is true.
+
+### UseOutlookAccount
+
+The boolean which determine whether is necessary to use the From address configured in Outlook.
+
+#### Value
+
+The default value is true.
