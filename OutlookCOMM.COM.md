@@ -15,7 +15,6 @@
 </tbody>
 </table>
 
-
 ## MailUtilities
 
 MailUtilities class
