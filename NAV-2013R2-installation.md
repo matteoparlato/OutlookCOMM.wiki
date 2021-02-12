@@ -2,7 +2,7 @@ Here are described the changes you need to make in order to integrate OutlookCOM
 
 ## Preparing the environment
 
-  1. Copy the OutlookCOMM.NET.dll into the Add-in folder placed inside NAV service folder.
+  1. Copy the OutlookCOMM.NET.dll into the Add-in folder placed inside both NAV service and RTC installation folders (server only).
   2. Restart NAV service(s).
 
 
